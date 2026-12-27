@@ -66,15 +66,21 @@ function measures(arr,oil,id,k=1){
  for(const row of data)row[3]=row[3].replace('≈<','<');
  return {head,data,notes};
 }
+function trialNote(id,oil,k){
+ if(id!=='everyday'||oil)return '';
+ return 'Next batch trial · Use '+fmt(10*k)+' ml ('+fmt(2*k)+' tsp) of coco glucoside instead of the '+fmt(15*k)+' ml in the table. Keep everything else the same and top up to '+fmt(500*k)+' ml. Compare foam, residue and cleaning performance.';
+}
 function rows(arr,oil,id,k=1){
  const {head,data,notes}=measures(arr,oil,id,k);
  const table=data.length?'<table class="measures"><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
  data.map(([name,...values])=>'<tr><th scope="row">'+safe(name)+'</th>'+values.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'';
- return table+notes.map(n=>'<p class="measure-notes">'+safe(n)+'</p>').join('');
+ const reminder=trialNote(id,oil,k);
+ return (reminder?'<aside class="notice" style="border-left:4px solid var(--tomato)"><strong>Next batch trial</strong><br>'+safe(reminder.split(' · ')[1])+'</aside>':'')+table+notes.map(n=>'<p class="measure-notes">'+safe(n)+'</p>').join('');
 }
 function copyRows(arr,oil,id,k=1){
  const {head,data,notes}=measures(arr,oil,id,k);
- return [...(data.length?[head,...data].map(row=>row.join(' | ')):[]),...notes];
+ const reminder=trialNote(id,oil,k);
+ return [...(reminder?[reminder]:[]),...(data.length?[head,...data].map(row=>row.join(' | ')):[]),...notes];
 }
 const weighForm=id=>'<details class="weigh"><summary>Set my Durosoft weight</summary><p>Zero the scale with an empty spoon. For the original 500 ml batch, fill it with '+(id==='everyday'?'just over ½ tsp':'¼ tsp')+' of Durosoft and enter the net weight. Saved in this browser for this recipe only.</p><form id="weigh-form"><label>Grams <input required type="number" min="0.01" step="0.01" inputmode="decimal"></label> <button>Save</button><button type="button" id="clear-weight">Clear</button></form></details>';
 const toast=s=>{const el=$('#toast');if(!el)return;el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3200)};
