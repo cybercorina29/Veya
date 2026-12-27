@@ -111,3 +111,21 @@ body:before,body:has(dialog[open])>:not(dialog),button,.dialog-actions{display:n
 dialog[open]{position:static;display:block;width:100%;max-height:none;overflow:visible;border:none}
 .dialog-body{padding:0}
 }
+/* Recipe measurements */
+.measures{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}
+.measures th,.measures td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}
+.measures th:first-child{width:39%;text-align:left}
+.measures thead{background:var(--wine);color:var(--cream);font-size:12px;letter-spacing:.04em}
+.measures th:first-child,.measures td:last-child{padding-inline:8px}
+.measures tr:nth-child(even){background:#ffffff52}
+.measure-notes,.weigh{font-size:13px;margin:12px 0}
+.weigh summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.weigh input{width:85px;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px}
+.weigh button{padding:9px 12px;margin:4px}
+@media(max-width:540px){
+.measures{font-size:12px}
+.measures th:first-child{width:34%;padding-left:3px}
+.measures td,.measures th,.measures td:last-child{padding:9px 2px}
+.recipe-select{padding:10px}
+}
+@media print{.weigh{display:none}.measures thead{color:inherit;background:none}.measures tr{break-inside:avoid}}
