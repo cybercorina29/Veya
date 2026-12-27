@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke="black" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-<style>g[id]{display:none}g:target{display:inline}</style>
+<style>svg > g[id]{display:none}g:target{display:inline}</style>
 <defs>
 <path id="shine" fill="black" stroke="none" d="M0-16Q1-2 13 0Q1 2 0 16Q-1 2-13 0Q-1-2 0-16"/>
 <g id="leaf"><path d="M0 0Q-10-32 39-37Q39 0 0 0Z" fill="white"/><path d="M-5 6 25-24"/></g>
