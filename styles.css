@@ -129,3 +129,10 @@ dialog[open]{position:static;display:block;width:100%;max-height:none;overflow:v
 .recipe-select{padding:10px}
 }
 @media print{.weigh{display:none}.measures thead{color:inherit;background:none}.measures tr{break-inside:avoid}}
+
+.collections .stock-tile{grid-column:1/-1;background:#f9d178;min-height:124px;gap:3%}
+.stock-tile svg{width:clamp(110px,22%,174px);margin-left:5%}
+@media(max-width:720px){
+nav{width:100%;gap:4px;font-size:clamp(8px,2.55vw,11px);letter-spacing:.045em;justify-content:space-between;max-width:490px}
+.collections .stock-tile{gap:4%}.stock-tile svg{width:39%;margin:0}
+}
