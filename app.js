@@ -26,42 +26,57 @@ function savedWeight(id){
  try{const g=Number(localStorage.getItem(weightKey(id)));if(Number.isFinite(g)&&g>0)return g.toFixed(2)}catch{}
  return 'Weigh';
 }
-function measures(arr,oil,id){
+const fmt=n=>String(+(n+1e-10).toFixed(4));
+const grams=n=>n<0.01?'<0.01':(n+1e-10).toFixed(2);
+function measures(arr,oil,id,k=1){
+ const scale=n=>fmt(n*k);
+ let fractional=false,oilMl=0;
+ const parts=[];
  const head=['Ingredient',oil?'Drops':'Tsp','ml','Grams'],data=[],notes=[];
  for(const [name,amount] of (Array.isArray(arr)?arr:[])){
   const drops=String(amount).match(/(≈?\d+) drops?/);
   const volume=String(amount).match(/(≈?[\d.]+) ml/);
   if(oil&&drops&&volume&&Object.hasOwn(density,name)){
-   const ml=volume[1],percent=amount.match(/\d+%/);
-   data.push([name+(percent?' · '+percent[0]:''),drops[1],ml,'≈'+(Number(ml.replace('≈',''))*density[name]+1e-9).toFixed(2)]);
+   const ml=Number(volume[1].replace('≈',''))*k,percent=amount.match(/\d+%/);
+   const count=Number(drops[1].replace('≈',''));
+   fractional ||= !drops[1].startsWith('≈') && Math.abs(count*k-Math.round(count*k))>1e-8;
+   oilMl+=ml;
+   parts.push(name+' '+(count*Math.ceil(k)));
+   data.push([name+(percent?' · '+percent[0]:''),(drops[1].startsWith('≈')?'≈':'')+scale(count),(volume[1].startsWith('≈')?'≈':'')+fmt(ml),'≈'+grams(ml*density[name])]);
   }else if(!oil&&['everyday','yogamat','reed-diffuser'].includes(id)){
    if(name==='Durosoft PG10CY-M'){
-    data.push([name,id==='everyday'?'> ½':'¼',id==='everyday'?'> 2.5':'1.25',savedWeight(id)]);
-    if(id==='everyday')notes.push('Use just over ½ tsp of Durosoft.');
+    const everyday=id==='everyday',ml=everyday?2.5:1.25,weight=savedWeight(id);
+    const prefix=everyday?'> ':'';
+    data.push([name,prefix+(k===1?(everyday?'½':'¼'):scale(ml/5)),prefix+scale(ml),weight==='Weigh'?weight:grams(Number(weight)*k)]);
+    if(everyday)notes.push('Use just over '+scale(ml)+' ml of Durosoft.');
    }else if(name==='Coco glucoside'||name.startsWith('Augeo Clean Multi')){
     const ml=Number(volume[1]),rho=name==='Coco glucoside'?1.17:1.067;
-    data.push([name,ml===2.5?'½':String(ml/5),String(ml),'≈'+(ml*rho+1e-9).toFixed(2)]);
+    data.push([name,ml===2.5&&k===1?'½':scale(ml/5),scale(ml),'≈'+grams(ml*rho*k)]);
    }else if(name==='70% rubbing alcohol'){
-    data.push([name,...(id==='everyday'?['15–20','75–100','≈66–88']:['10','50','≈44'])]);
+    data.push([name,...(id==='everyday'?[scale(15)+'–'+scale(20),scale(75)+'–'+scale(100),'≈'+scale(66)+'–'+scale(88)]:[scale(10),scale(50),'≈'+scale(44)])]);
     notes.push('Alcohol weights assume 70% v/v isopropyl alcohol. Use ml for other formulations.');
    }else if(name==='Essential oil blend'){
-    notes.push('ZEST blend · 10% — ≈360 drops | 18 ml | ≈'+zestWeight.toFixed(2)+' g. Use the ml amounts below.');
-   }else notes.push(name+' — '+amount);
+    notes.push('ZEST blend · 10% — ≈'+scale(360)+' drops | '+scale(18)+' ml | ≈'+grams(zestWeight*k)+' g. Use the ml amounts below.');
+   }else if(name==='Distilled water')notes.push('Add distilled water until the total reaches '+scale(500)+' ml.');
+   else if(name==='Glass diffuser bottles'&&k!==1)notes.push('Divide '+scale(180)+' ml between suitable bottles, leaving headspace.');
+   else notes.push(name+' — '+amount);
   }else notes.push(name+' — '+amount);
  }
+ if(fractional)notes.push('For fractional drops, premix these amounts ('+parts.join(', ')+', in drops). Measure about '+fmt(oilMl)+' ml of that blend for this batch. Avoid rounding each oil separately.');
+ for(const row of data)row[3]=row[3].replace('≈<','<');
  return {head,data,notes};
 }
-function rows(arr,oil,id){
- const {head,data,notes}=measures(arr,oil,id);
+function rows(arr,oil,id,k=1){
+ const {head,data,notes}=measures(arr,oil,id,k);
  const table=data.length?'<table class="measures"><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
  data.map(([name,...values])=>'<tr><th scope="row">'+safe(name)+'</th>'+values.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'';
  return table+notes.map(n=>'<p class="measure-notes">'+safe(n)+'</p>').join('');
 }
-function copyRows(arr,oil,id){
- const {head,data,notes}=measures(arr,oil,id);
+function copyRows(arr,oil,id,k=1){
+ const {head,data,notes}=measures(arr,oil,id,k);
  return [...(data.length?[head,...data].map(row=>row.join(' | ')):[]),...notes];
 }
-const weighForm='<details class="weigh"><summary>Set my Durosoft weight</summary><p>Zero the scale with an empty spoon. Fill it with the amount shown for this recipe and enter the net weight. Saved in this browser for this recipe only.</p><form id="weigh-form"><label>Grams <input required type="number" min="0.01" step="0.01" inputmode="decimal"></label> <button>Save</button><button type="button" id="clear-weight">Clear</button></form></details>';
+const weighForm=id=>'<details class="weigh"><summary>Set my Durosoft weight</summary><p>Zero the scale with an empty spoon. For the original 500 ml batch, fill it with '+(id==='everyday'?'just over ½ tsp':'¼ tsp')+' of Durosoft and enter the net weight. Saved in this browser for this recipe only.</p><form id="weigh-form"><label>Grams <input required type="number" min="0.01" step="0.01" inputmode="decimal"></label> <button>Save</button><button type="button" id="clear-weight">Clear</button></form></details>';
 const toast=s=>{const el=$('#toast');if(!el)return;el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3200)};
 const entries=(kind)=>all(kind);
 const availableBlends=x=>entries('fragrance').filter(f=>x.id==='reed-diffuser'?f.id==='zest':f.id!=='zest');
@@ -69,14 +84,28 @@ const blendIngredients=(x,f)=>x.id==='reed-diffuser'&&f.id==='zest'?zestBatch.ma
 const measureNote='1 tsp = 5 ml. ≈ means estimated. Gram estimates use typical densities and may vary by supplier. For small blends count drops (roughly 20 per ml). For the diffuser measure in ml. Columns are alternatives.';
 function showDetail(kind,id){
 const x=entries(kind).find(item=>item.id===id);if(!x)return;
+const original=products.includes(x)?parseFloat(x.batch):0;
+let k=1;
+const size=()=>fmt(original*k)+' ml';
+function method(){
+ const steps=[...(x.method||[])];
+ if(k===1)return steps;
+ if(id==='reed-diffuser'){
+  steps[2]=steps[2].replace('32.4 tsp (162 ml)',fmt(32.4*k)+' tsp ('+fmt(162*k)+' ml)');
+  steps[3]='Decant the '+size()+' batch into suitable bottles, leaving headspace. Seal any spare bottles and store upright, cool and dark.';
+ }else if(original)return steps.map(step=>step.replace('500 ml',size()).replace('10 tsp (50 ml)',fmt(10*k)+' tsp ('+fmt(50*k)+' ml)'));
+ return steps;
+}
+const notes=()=>id==='everyday'&&k!==1?'The alcohol range above is scaled to this batch. No baking soda or washing soda.':x.notes||'';
 const isProduct=kind==='product',section=isProduct?'BASE RECIPE':'FRAGRANCE / ESSENTIAL OILS';
-let html='<div class="micro">'+section+'</div><h2>'+safe(x.name)+'</h2><p class="sub">'+safe(isProduct?(x.type||'Product')+' · '+(x.batch||'Batch to confirm'):(x.family||'Signature fragrance'))+'</p><p class="description">'+safe(x.description||'VEYA formulation.')+'</p>';
-html+='<div class="detail-block"><h4>01 / '+(isProduct?'BASE INGREDIENTS':'ESSENTIAL OIL COMPOSITION')+'</h4>'+'<div id="quantities">'+rows(x.ingredients,!isProduct,id)+'</div>'+(['everyday','yogamat'].includes(id)?weighForm:'')+'</div>';
+let html='<div class="micro">'+section+'</div><h2>'+safe(x.name)+'</h2><p class="sub" id="batch-label">'+safe(isProduct?(x.type||'Product')+' · '+(x.batch||'Batch to confirm'):(x.family||'Signature fragrance'))+'</p><p class="description">'+safe(x.description||'VEYA formulation.')+'</p>';
+if(original)html+='<div class="weigh batch-control"><label for="batch-size"><strong>Final batch size (ml)</strong></label> <input id="batch-size" type="number" style="width:110px" inputmode="decimal" min="1" step="any" required value="'+original+'"> <button type="button" id="batch-reset">Reset</button><div role="status" id="batch-message"></div></div>';
+html+='<div class="detail-block"><h4>01 / '+(isProduct?'BASE INGREDIENTS':'ESSENTIAL OIL COMPOSITION')+'</h4>'+'<div id="quantities">'+rows(x.ingredients,!isProduct,id)+'</div>'+(['everyday','yogamat'].includes(id)?weighForm(id):'')+'</div>';
 if(isProduct){
 html+='<div class="detail-block"><h4>02 / CHOOSE A FRAGRANCE</h4><p class="description">'+(x.id==='reed-diffuser'?'Select the recorded diffuser blend for exact batch quantities. Other blends require separate testing.':'The base recipe above stays the same. Select a blend below to view the oil composition for this batch.')+'</p><div class="recipe-select"><label for="blend-choice">FRAGRANCE BLEND</label><select id="blend-choice"><option value="">Select your fragrance…</option>'+(x.id==='reed-diffuser'?'':'<option value="none">No added fragrance</option>')+availableBlends(x).map(f=>'<option value="'+safe(f.id)+'">'+safe(f.name)+(f.name.toLowerCase()===(x.fragrance||'').toLowerCase()?' · ORIGINAL PAIRING':'')+'</option>').join('')+'</select><div id="blend-result" class="blend-result" aria-live="polite"><p class="blend-placeholder">Choose a fragrance above to reveal its oils and measurements.</p></div></div></div>';
-html+='<div class="detail-block"><h4>03 / THE METHOD</h4><ol class="steps">'+(Array.isArray(x.method)?x.method:[]).map(z=>'<li>'+safe(z)+'</li>').join('')+'</ol></div>';
+html+='<div class="detail-block"><h4>03 / THE METHOD</h4><ol class="steps" id="batch-steps">'+(Array.isArray(x.method)?x.method:[]).map(z=>'<li>'+safe(z)+'</li>').join('')+'</ol></div>';
 }else html+='<div class="detail-block"><h4>02 / ORIGINALLY PAIRED WITH</h4><p>'+safe(x.forProduct||'An independent fragrance blend')+'</p></div>';
-html+='<div class="detail-block"><h4>FORMULATION NOTES</h4><p class="description">'+safe(x.notes||'')+'</p><p class="description">'+measureNote+'</p></div><div class="caution"><b>CARE & SAFETY</b><p>'+safe(x.caution||'A personal blend record, not a tested or certified formulation. Check materials, skin sensitivity and pet safety before use; avoid exposing cats to essential oils.')+'</p></div>';
+html+='<div class="detail-block"><h4>FORMULATION NOTES</h4><p class="description" id="batch-notes">'+safe(notes())+'</p><p class="description">'+measureNote+'</p></div><div class="caution"><b>CARE & SAFETY</b><p>'+safe(x.caution||'A personal blend record, not a tested or certified formulation. Check materials, skin sensitivity and pet safety before use; avoid exposing cats to essential oils.')+'</p></div>';
 html+='<div class="dialog-actions"><button id="copy-recipe">COPY RECIPE ↗</button><button id="print-recipe">PRINT ↗</button></div>';
 $('#detail-body').innerHTML=html;
 const dialog=$('#detail');dialog.showModal();
@@ -89,7 +118,7 @@ if(form){
   try{
    if(clear){localStorage.removeItem(weightKey(id));input.value=''}
    else localStorage.setItem(weightKey(id),Number(input.value).toFixed(2));
-   $('#quantities').innerHTML=rows(x.ingredients,false,id);
+   $('#quantities').innerHTML=rows(x.ingredients,false,id,k);
    form.parentElement.open=false;
    toast(clear?'Weight cleared':'Weight saved');
   }catch{toast('Unable to save in this browser')}
@@ -98,15 +127,34 @@ if(form){
  $('#clear-weight').onclick=()=>record(true);
 }
 if(isProduct){
-$('#blend-choice').addEventListener('change',e=>{
-const id=e.target.value;selected=entries('fragrance').find(f=>f.id===id)||null;
-$('#blend-result').innerHTML=id==='none'?'<p class="blend-placeholder">Unscented batch — no essential-oil drops to add.</p>':selected?'<h3>'+safe(selected.name)+'</h3><p>'+safe(selected.description||selected.family||'')+'</p>'+rows(blendIngredients(x,selected),true)+'<p class="notice">Fragrance entries are stored independently in the <a href="./fragrances.html"><u>Fragrance Library</u></a>.</p>':'<p class="blend-placeholder">Choose a fragrance above to reveal its oils and measurements.</p>';
-});
+function renderBlend(){
+const id=$('#blend-choice').value;selected=entries('fragrance').find(f=>f.id===id)||null;
+$('#blend-result').innerHTML=id==='none'?'<p class="blend-placeholder">Unscented batch — no essential-oil drops to add.</p>':selected?'<h3>'+safe(selected.name)+'</h3><p>'+safe(selected.description||selected.family||'')+'</p>'+rows(blendIngredients(x,selected),true,id,k)+'<p class="notice">Fragrance entries are stored independently in the <a href="./fragrances.html"><u>Fragrance Library</u></a>.</p>':'<p class="blend-placeholder">Choose a fragrance above to reveal its oils and measurements.</p>';
+}
+$('#blend-choice').addEventListener('change',renderBlend);
+if(original){
+ const field=$('#batch-size');
+ function resize(){
+  const value=field.valueAsNumber;
+  const valid=Number.isFinite(value)&&value>=1&&Number.isFinite(value*1000);
+  $('#batch-message').textContent=valid?'':'Enter at least 1 ml. Still showing '+size()+'.';
+  $('#copy-recipe').disabled=$('#print-recipe').disabled=!valid;
+  if(!valid)return;
+  k=value/original;
+  $('#batch-label').textContent=x.type+' · '+(k===1?x.batch:size());
+  $('#quantities').innerHTML=rows(x.ingredients,false,id,k);
+  $('#batch-steps').innerHTML=method().map(step=>'<li>'+safe(step)+'</li>').join('');
+  $('#batch-notes').textContent=notes();
+  renderBlend();
+ }
+ field.addEventListener('input',resize);
+ $('#batch-reset').onclick=()=>{field.value=original;resize()};
+}
 }
 $('#copy-recipe').onclick=()=>{
-const out=[x.name,isProduct?x.type:x.family,x.description,'BASE / INGREDIENTS',...copyRows(x.ingredients,!isProduct,id)];
-if(isProduct)out.push('SELECTED FRAGRANCE',selected?selected.name:$('#blend-choice').value==='none'?'None':'Not selected',...(selected?copyRows(blendIngredients(x,selected),true):[]),'METHOD',...(x.method||[]));
-out.push('NOTES',x.notes||'',measureNote,'SAFETY',x.caution||'Personal formulation; safety not certified.');
+const out=[x.name,isProduct?x.type+(original?' · '+size():''):x.family,x.description,'BASE / INGREDIENTS',...copyRows(x.ingredients,!isProduct,id,k)];
+if(isProduct)out.push('SELECTED FRAGRANCE',selected?selected.name:$('#blend-choice').value==='none'?'None':'Not selected',...(selected?copyRows(blendIngredients(x,selected),true,id,k):[]),'METHOD',...method());
+out.push('NOTES',notes(),measureNote,'SAFETY',x.caution||'Personal formulation; safety not certified.');
 navigator.clipboard.writeText(out.join('\n')).then(()=>toast('Recipe copied')).catch(()=>toast('Unable to access clipboard'));
 };$('#print-recipe').onclick=()=>window.print();
 }
