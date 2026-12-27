@@ -143,16 +143,16 @@ const shops={
  ways:['Ways Pharmacy','https://wayspharmacy.co.uk/','Rubbing alcohol']
 };
 const seed=[
-['augeo','Augeo Clean Multi','Diffuser base for ZEST.','candle','products/augeo'],
-['bicarb','Baking soda','Bicarbonate of soda for cleaning pastes.','dyas','dri-pak-bicarbonate-of-soda-500g'],
-['coco','Coco glucoside','Lifts dirt and oil in Everyday and STILL.','bay','coco-glucoside-natural-surfactant-palm-free.html'],
-['water','Distilled water','Tops up both cleaners without adding tap-water minerals.','aqua','product/distilled-water-5-litre/'],
-['duro','Durosoft PG10CY-M','Polyglyceryl-10 caprylate disperses fragrance oils in water. Bay House lists the MB grade.','bay','durosoft-pg10cy-mb-polyglyceryl-10-caprylate.html'],
-['jojoba','Jojoba oil','Carrier oil for oil-based blends.','bay','jojoba-golden-oil-expressed.html'],
-['liquid','Palm-free liquid soap','Liquid soap base. Check the grade against your bottle.','bay','liquid-castile-soap-cosmos-organic-palm-free.html'],
-['ipa','Rubbing alcohol · 70%','Solvent in Everyday and STILL. Check the alcohol type and strength.','ways','products/godfreys-rubbing-alcohol-250ml-70-isopropyl-alcohol'],
-['washing','Washing soda','Soda crystals for separate cleaning jobs.','dyas','household-cleaning/cleaning-supplies/dri-pak-cleaning-soda-crystals-1kg'],
-['witch','Witch hazel','Botanical distillate. Check whether your version contains alcohol.','fresh','product/witch-hazel-distillate-bpc-usp/'],
+['augeo','Augeo Clean Multi',"ZEST · Reed diffuser\nThis is the liquid that carries the fragrance up the reeds. As the liquid evaporates from the exposed reeds, the scent spreads through the room.\nIt has very little smell of its own, so you get the grapefruit and bergamot. In your 180 ml batch, Augeo makes up 162 ml and the oil blend makes up the other 18 ml.",'candle','products/augeo'],
+['bicarb','Baking soda',"Cleaning paste · Separate from your sprays\nBaking soda, also called bicarbonate of soda, gives a damp cloth a little extra grit to help rub away stuck-on marks.\nThink of a dried tea stain inside a sturdy mug. The powder helps you scrub it off, but it can dull delicate finishes. Keep it out of spray bottles.",'dyas','dri-pak-bicarbonate-of-soda-500g'],
+['coco','Coco glucoside',"Everyday · STILL yoga mat cleaner\nWater alone tends to slide over grease. Coco glucoside helps water pick up oily fingerprints on a worktop or marks left by hands on a mat, so your cloth can lift them away.\nYou want the mark gone without having to wipe again to remove a soapy film. That’s what to look for in your reduced-dose Everyday trial.",'bay','coco-glucoside-natural-surfactant-palm-free.html'],
+['water','Distilled water',"Everyday · STILL yoga mat cleaner\nWater makes up most of the spray and dilutes the other ingredients to the intended strength. Distilling removes most of the minerals that leave white spots when tap water dries.\nFor a 300 ml batch, add this last until the whole mixture reaches 300 ml. Adding 300 ml of water on top of everything else would make the spray too weak.",'aqua','product/distilled-water-5-litre/'],
+['duro','Durosoft PG10CY-M',"Everyday · STILL yoga mat cleaner\nYour fragrance oils naturally float on water. Durosoft helps break them into tiny droplets that stay spread through the spray. Its ingredient name is polyglyceryl-10 caprylate.\nWarm Luxe should be more evenly mixed from the first spray to the last. An oily ring at the top after the bottle sits is a sign the blend has separated. Bay House lists the MB grade.",'bay','durosoft-pg10cy-mb-polyglyceryl-10-caprylate.html'],
+['jojoba','Jojoba oil',"Oil-based blends · Outside your current recipes\nJojoba is a liquid wax. It acts as a carrier, which means you can mix a small amount of concentrated fragrance into a larger amount of oil.\nIt leaves a light coating behind. That can be useful in a balm, but it could leave smears on a worktop or reduce grip on a yoga mat.",'bay','jojoba-golden-oil-expressed.html'],
+['liquid','Palm-free liquid soap',"Rinse-off cleaning · Outside your current recipes\nLiquid soap helps water carry grease and dirt away when you rinse. In hard water, some soap can react with minerals and leave a cloudy film.\nThink of the ring around a sink. That’s why I’d keep this for jobs you can rinse thoroughly and leave it out of Everyday. Check the soap type on your bottle before reordering.",'bay','liquid-castile-soap-cosmos-organic-palm-free.html'],
+['ipa','Rubbing alcohol · 70%',"Everyday · STILL yoga mat cleaner\nRubbing alcohol helps loosen oily marks and evaporates faster than water. This helps a wiped surface dry more quickly.\nLook for fingerprints that wipe away easily. The 70% refers to what’s in the original bottle. Your finished sprays contain much less alcohol and haven’t been verified as disinfectants. Check that your mat allows alcohol.",'ways','products/godfreys-rubbing-alcohol-250ml-70-isopropyl-alcohol'],
+['washing','Washing soda',"Greasy cleaning jobs · Separate from your sprays\nWashing soda, also called soda crystals, makes water more alkaline. That helps loosen stubborn cooking grease so it comes away more easily when you rinse.\nThink of a greasy cooker hood filter. Check the material first and avoid aluminium. Washing soda is stronger than baking soda, so don’t swap them spoon for spoon.",'dyas','household-cleaning/cleaning-supplies/dri-pak-cleaning-soda-crystals-1kg'],
+['witch','Witch hazel',"Possible fragrance mist · Outside your current recipes\nWitch hazel is a water-based liquid made from a plant. Some bottles also contain alcohol, so two versions can smell different and dry at different speeds.\nCheck the label before trying it in a mist. It won’t reliably keep fragrance oils mixed with water on its own, so I’d keep Durosoft in your current sprays.",'fresh','product/witch-hazel-distillate-bpc-usp/'],
 ['laurel','Bay laurel','Warm, spicy leaf. Look for Laurus nobilis.','bay','laurel-leaf-essential-oil.html','oil'],
 ['bergamot','Bergamot','Warm Luxe · ZEST. Check the grade on your bottle.','fresh','product/bergamot-organic-essential-oils/','oil'],
 ['cedar','Cedarwood','Warm Luxe · Dry, woody base. Check the cedar species.','bay','cedarwood-oil-virginia.html','oil'],
@@ -191,7 +191,20 @@ function warn(){ $('storage').textContent='Storage unavailable. Changes will onl
 function read(){try{changes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{warn()}}
 read();
 // Refresh only untouched catalogue notes when a saved row has an older description.
+const baseNotes={
+ "augeo": "Diffuser base for ZEST.",
+ "bicarb": "Bicarbonate of soda for cleaning pastes.",
+ "coco": "Lifts dirt and oil in Everyday and STILL.",
+ "water": "Tops up both cleaners without adding tap-water minerals.",
+ "duro": "Polyglyceryl-10 caprylate disperses fragrance oils in water. Bay House lists the MB grade.",
+ "jojoba": "Carrier oil for oil-based blends.",
+ "liquid": "Liquid soap base. Check the grade against your bottle.",
+ "ipa": "Solvent in Everyday and STILL. Check the alcohol type and strength.",
+ "washing": "Soda crystals for separate cleaning jobs.",
+ "witch": "Botanical distillate. Check whether your version contains alcohol."
+};
 const previousNotes={
+ ...baseNotes,
  "glda": "Binds metal ions. Compare with citrate for hard-water cleaning before choosing one.",
  "citrate": "Binds calcium and magnesium. Compare Everyday on tap-water marks and check the dry finish for residue.",
  "ccg": "Cleans and helps disperse fragrance. Compare grease removal and streaks with coco glucoside in Everyday.",
@@ -226,7 +239,7 @@ function explanation(x){
  const lines=x.note.split('\n');
  if(!Object.hasOwn(previousNotes,x.id)||lines.length!==3)return '<p>'+esc(x.note)+'</p>';
  const [product,what,why]=lines.map(esc);
- return '<p class="use-case">'+product+'</p><p><strong>What it does</strong> '+what+'</p><p><strong>Why try it?</strong> '+why+'</p>';
+ return '<p class="use-case">'+product+'</p><p><strong>What it does</strong> '+what+'</p><p><strong>'+(Object.hasOwn(baseNotes,x.id)?'What this means for you':'Why try it?')+'</strong> '+why+'</p>';
 }
 function card(x){
  const supplier=shopName(shopOf(x));
