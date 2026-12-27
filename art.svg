@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke="black" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<style>g[id]{display:none}g:target{display:inline}</style>
+<defs>
+<path id="shine" fill="black" stroke="none" d="M0-16Q1-2 13 0Q1 2 0 16Q-1 2-13 0Q-1-2 0-16"/>
+<g id="leaf"><path d="M0 0Q-10-32 39-37Q39 0 0 0Z" fill="white"/><path d="M-5 6 25-24"/></g>
+<g id="bottle"><rect x="60" y="46" width="30" height="15" rx="3" fill="black"/><path fill="white" d="M62 61H88C88 79 105 70 105 97V133Q105 143 95 143H55Q45 143 45 133V97C45 70 62 79 62 61Z"/><path d="M53 98Q53 87 60 84M46 126H104"/><use href="#shine" x="76" y="103"/></g>
+</defs>
+<g id="everyday"><use href="#bottle"/><path d="M65 46V38L39 31Q44 18 71 18H112V34H93L85 46ZM106 19V33M95 35Q97 50 111 58Q108 48 105 35M121 26H141M121 18L134 11M121 34L134 41"/><use href="#shine" x="25" y="69"/><circle cx="124" cy="84" r="7"/><circle cx="135" cy="68" r="4"/></g>
+<g id="yogamat"><use href="#bottle"/><path d="M65 44V18H85V44M80 28H84M92 27H114M92 20L106 13M92 34L106 41"/><use href="#leaf" transform="translate(103 136) rotate(-12)"/><use href="#leaf" transform="translate(103 136) rotate(40) scale(.8)"/><use href="#shine" x="35" y="55"/></g>
+<g id="reed-diffuser"><path d="M78 76 48 15M80 78V9M83 76 113 15M68 74V85Q38 92 38 117V135Q38 143 46 143H114Q122 143 122 135V117Q122 92 92 85V74M40 131H120"/><rect x="62" y="65" width="36" height="12" rx="2" fill="black"/><use href="#shine" x="80" y="109"/><use href="#shine" x="132" y="64"/></g>
+<g id="zest"><circle cx="67" cy="94" r="47"/><path d="M30 89Q32 72 50 64M66 49Q68 32 54 22M45 111H46M53 119H54M55 107H56"/><use href="#leaf" transform="translate(67 44) rotate(12) scale(1.26)"/><use href="#shine" x="130" y="74"/><use href="#shine" x="25" y="38"/></g>
+<g id="namaspray"><path d="M78 142Q94 67 75 20M82 121L53 99M83 98L100 82M84 73L59 57"/><use href="#leaf" transform="translate(82 95)"/><use href="#leaf" transform="translate(79 52) rotate(-17) scale(.9)"/><use href="#leaf" transform="translate(70 63) scale(-.95 .95)"/><use href="#leaf" transform="translate(75 115) scale(-1 1)"/><use href="#shine" x="126" y="109"/></g>
+<g id="warm-luxe"><use href="#leaf" transform="translate(60 61) rotate(-45) scale(.8)"/><use href="#leaf" transform="translate(60 61) rotate(-5) scale(.9)"/><circle cx="59" cy="94" r="34"/><path d="M34 93Q36 81 44 77M62 137L113 84Q127 73 137 87Q142 95 134 104L85 150Z" fill="white"/><path d="M73 136L119 90M86 139L129 95"/><use href="#shine" x="121" y="47"/></g>
+</svg>
