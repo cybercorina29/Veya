@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6e5">
+<meta name="description" content="VEYA ingredients, essential oils, restock list and supplier links.">
+<title>Inventory — VEYA</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@72,500;72,600&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="./styles.css?v=7">
+<style>
+#stock{max-width:1000px;margin-bottom:60px}
+#stock .page-hero{padding:34px 0 25px;gap:10px}
+#stock h1{font-size:clamp(52px,7vw,80px)}
+#stock h2{font-size:clamp(31px,4vw,44px)}
+#stock h3{font:600 21px/1.2 var(--display);letter-spacing:-.025em}
+#stock input,#editor input,#editor textarea,#editor select{font:inherit;color:inherit;background:#fffdf6;border:1px solid var(--line);padding:12px 16px;border-radius:12px;width:100%;min-width:0}
+#stock button,#editor button{letter-spacing:.07em;min-height:42px}
+#stock .toolbar,.row,.actions,.inline,.bar{display:flex;gap:12px;align-items:center}
+#stock .toolbar input{flex:1}
+#stock .toolbar button{white-space:nowrap}
+#stock .sections{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 24px}
+#stock .sections button,.linebtn{color:var(--wine);background:transparent;border:1px solid var(--line);padding:9px 14px}
+#stock .sections button[aria-pressed=true]{background:var(--wine);color:white}
+#stock .sections button[data-view=restock]{margin-left:auto;border-color:var(--tomato)}
+.bar{padding:18px 22px;justify-content:space-between;background:var(--tone,#ffb59d);border-radius:17px 17px 0 0}
+#stock .bar span{font-weight:700;font-variant-numeric:tabular-nums}
+#results{border-radius:0 0 17px 17px;background:#fffdf6;overflow:hidden}
+.row{padding:17px 22px;gap:22px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.info{flex:1;min-width:0;overflow-wrap:anywhere}
+#stock .info p,#stock .empty,#stock .help{font-size:14px;line-height:1.45;margin:6px 0 0}
+#stock .help{text-align:center;margin:18px auto;max-width:660px}
+#stock .empty{padding:26px;text-align:center}
+#stock .actions{max-width:48%;overflow-wrap:anywhere;flex-wrap:wrap;justify-content:flex-end}
+#stock .product,#stock summary{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#stock .product{color:#194632;padding:8px 0;overflow-wrap:anywhere}
+#stock .check{display:flex;align-items:center;gap:7px;cursor:pointer;padding:10px 0;min-width:108px;letter-spacing:.06em}
+#stock .check input{width:20px;height:20px;accent-color:var(--tomato);margin:0}
+#stock .edit{font-size:10px;padding:6px 12px}
+#stock .low{box-shadow:inset 4px 0 var(--tomato);background:#fff1e6}
+#stock .shop{display:block}#stock .shop h3{overflow-wrap:anywhere}#editor .inline>div{flex:1;min-width:0}#editor select{padding:10px 4px}
+#stock .shop .inline{flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+#stock summary{margin:10px 0}
+#stock details .product{display:block;border-top:1px solid var(--line)}
+#status:not(:empty){position:sticky;top:5px;z-index:3;box-shadow:0 3px 12px #56152516;background:#dbe7cc;color:#194632;border-radius:12px;margin:8px 0;padding:10px 16px;font-size:14px}
+#stock .undo{padding:6px 12px;margin-left:8px}
+#editor{width:min(92vw,500px);padding:26px}
+#editor h2{font-size:34px}
+#editor label{display:block;margin:12px 0 4px}
+#editor select{margin:0}
+#editor .actions{margin-top:18px;flex-wrap:wrap}
+#editor #remove{margin-left:auto}
+#stock button:focus-visible,#editor :focus-visible,#stock :focus-visible{outline:3px solid #be431e;outline-offset:2px}
+@media(max-width:720px){
+#stock .sections{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
+#stock .sections button{grid-column:span 2;padding:9px 2px;font-size:10px;letter-spacing:.03em}
+#stock .sections button:nth-child(n+4){grid-column:span 3;margin:0;width:100%}
+#stock .toolbar{gap:6px}
+#stock .toolbar button{padding:9px 12px}
+#stock .toolbar input{padding:12px;font-size:16px}
+.row{display:block;padding:15px 16px}
+#stock .actions{max-width:100%;margin-top:7px;justify-content:flex-start;gap:11px}
+#stock .edit{margin-left:auto}
+#stock .check{min-width:0}
+.bar{padding:14px 16px}
+#stock .page-hero{padding:22px 0 18px}
+}
+</style>
+</head>
+<body id="top" data-page="inventory">
+<header>
+<a class="brand" href="./index.html">
+<img src="./veya.png" alt="VEYA made by Corrie">
+</a>
+<nav aria-label="Main navigation">
+<a href="./index.html" >HOME</a>
+<a href="./products.html" >FORMULATIONS</a>
+<a href="./fragrances.html" >FRAGRANCES</a>
+<a href="./inventory.html" aria-current="page">INVENTORY</a>
+</nav>
+</header>
+<main id="stock">
+<section class="page-hero"><h1>Inventory</h1><div class="count" id="total">VEYA</div></section>
+<div class="toolbar">
+<input id="query" type="search" placeholder="Search items or shops" aria-label="Search this section by name, use or supplier">
+<button id="add">+ Add item</button>
+</div>
+<div class="sections" aria-label="Inventory sections" role="group">
+<button data-view="base">Ingredients</button><button data-view="oil">Oils</button><button data-view="future">Explore</button><button data-view="shops">Link finder</button><button data-view="restock">Restock</button>
+</div>
+<div id="status" role="status"></div>
+<div class="bar" id="bar"><h2 id="heading"></h2><span id="amount"></span></div>
+<div id="results"></div>
+<p class="help" id="storage">Changes are saved in this browser on this device.</p>
+<p class="help">Shop links are suggested matches. Check the grade and variety against your bottle, or use Edit to save your usual supplier.</p>
+<noscript>Enable JavaScript to view your inventory.</noscript>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="entry">
+<h2 id="editTitle">Add item</h2>
+<label for="itemName">Name</label><input id="itemName" required maxlength="100" pattern=".*\S.*">
+<div class="inline"><div><label for="kind">Type</label><select id="kind"><option value="base">Ingredient</option><option value="oil">Essential oil</option></select></div><div><label for="place">List</label><select id="place"><option value="owned">Owned</option><option value="future">Explore</option></select></div></div>
+<label for="note">What it does and why</label><textarea id="note" rows="3" maxlength="500"></textarea>
+<label for="productUrl">Product link (optional)</label><input type="url" id="productUrl" placeholder="https://" pattern="https?://.+" maxlength="2000">
+<div class="actions"><button>Save</button><button class="linebtn" type="button" id="cancel">Cancel</button><button class="linebtn" type="button" id="remove">Remove</button></div>
+</form>
+</dialog>
+<footer>
+<div class="footer-flex">
+<a class="brand" href="./index.html">
+<img src="./veya.png" alt="VEYA made by Corrie">
+</a>
+<small>PERSONAL RECORDS · NOT LAB-VALIDATED OR CERTIFIED FOR DISINFECTION</small>
+<a class="micro" href="#top">BACK TO TOP ↑</a>
+</div>
+</footer>
+
+<button id="install-veya" type="button">INSTALL VEYA ↗</button>
+<div id="toast" role="status" aria-live="polite">
+</div>
+<script src="./app.js?v=6" defer>
+</script>
+<script>
+(()=>{
+"use strict";
+const shops={
+ bay:['Bay House','https://www.bayhousearomatics.com/','Essential oils, cleaning ingredients and packaging',[['Ingredients','cosmetic-ingredients.html'],['Glass bottles & atomisers','equipment/bottles/glass.html'],['Surfactants','cosmetic-ingredients/surfactants.html']]],
+ fresh:['Freshskin','https://www.freshskin.co.uk/','Single essential oils and botanical ingredients',[['Essential oils','shop/essential-oils/']]],
+ candle:['Candle Shack','https://candle-shack.co.uk/','Reed diffuser bases, bottles and reeds',[['Diffuser bottles','collections/diffuser-bottles'],['Fibre reeds','products/fibre-reeds-3-5mm-x-250mm-black']]],
+ dyas:['Robert Dyas','https://www.robertdyas.co.uk/','Household cleaning supplies and powders'],
+ lab:['Intralabs','https://www.intralabs.co.uk/','Citrates and ingredient powders'],
+ nat:['Naturallythinking','https://naturallythinking.com/','Glucosides and formulation ingredients'],
+ mis:['Mistral','https://mistralni.co.uk/','Specialist cleaning ingredients and chelating agents'],
+ aqua:['A-Part Group','https://www.a-partgroup.co.uk/','Distilled water'],
+ ways:['Ways Pharmacy','https://wayspharmacy.co.uk/','Rubbing alcohol']
+};
+const seed=[
+['augeo','Augeo Clean Multi','Diffuser base for ZEST.','candle','products/augeo'],
+['bicarb','Baking soda','Bicarbonate of soda for cleaning pastes.','dyas','dri-pak-bicarbonate-of-soda-500g'],
+['coco','Coco glucoside','Lifts dirt and oil in Everyday and STILL.','bay','coco-glucoside-natural-surfactant-palm-free.html'],
+['water','Distilled water','Tops up both cleaners without adding tap-water minerals.','aqua','product/distilled-water-5-litre/'],
+['duro','Durosoft PG10CY-M','Polyglyceryl-10 caprylate disperses fragrance oils in water. Bay House lists the MB grade.','bay','durosoft-pg10cy-mb-polyglyceryl-10-caprylate.html'],
+['jojoba','Jojoba oil','Carrier oil for oil-based blends.','bay','jojoba-golden-oil-expressed.html'],
+['liquid','Palm-free liquid soap','Liquid soap base. Check the grade against your bottle.','bay','liquid-castile-soap-cosmos-organic-palm-free.html'],
+['ipa','Rubbing alcohol · 70%','Solvent in Everyday and STILL. Check the alcohol type and strength.','ways','products/godfreys-rubbing-alcohol-250ml-70-isopropyl-alcohol'],
+['washing','Washing soda','Soda crystals for separate cleaning jobs.','dyas','household-cleaning/cleaning-supplies/dri-pak-cleaning-soda-crystals-1kg'],
+['witch','Witch hazel','Botanical distillate. Check whether your version contains alcohol.','fresh','product/witch-hazel-distillate-bpc-usp/'],
+['laurel','Bay laurel','Warm, spicy leaf. Look for Laurus nobilis.','bay','laurel-leaf-essential-oil.html','oil'],
+['bergamot','Bergamot','Warm Luxe · ZEST. Check the grade on your bottle.','fresh','product/bergamot-organic-essential-oils/','oil'],
+['cedar','Cedarwood','Warm Luxe · Dry, woody base. Check the cedar species.','bay','cedarwood-oil-virginia.html','oil'],
+['clary','Clary sage','ZEST · Soft herbal note.','fresh','product/clary-sage-essential-oil/','oil'],
+['cypress','Cypress','Namaspray · Clean, resinous green note.','bay','cypress-essential-oil.html','oil'],
+['geranium','Geranium','ZEST · Green floral note.','fresh','product/geranium-essential-oil/','oil'],
+['grapefruit','Grapefruit','ZEST · Your oil came from Cuba. Check the current origin.','bay','grapefruit-essential-oil-expressed.html','oil'],
+['mandarin','Green mandarin','Bright, tart citrus peel.','bay','mandarin-green-essential-oil.html','oil'],
+['ho','Ho wood','Warm Luxe · Namaspray · ZEST. Your oil came from Taiwan.','bay','ho-wood-essential-oil.html','oil'],
+['lavender','Lavender','Namaspray · Soft herbal floral.','bay','lavender-essential-oil-bulgaria.html','oil'],
+['lemon','Lemon','ZEST · Bright citrus top note.','fresh','product/lemon-essential-oil/','oil'],
+['palm','Palmarosa','Rosy, grassy floral.','fresh','product/palmarosa-essential-oil/','oil'],
+['petit','Petitgrain','Namaspray · Bitter orange leaf.','fresh','product/petitgrain-essential-oil/','oil'],
+['rosemary','Rosemary','Fresh, aromatic herb.','fresh','product/rosemary-essential-oil/','oil'],
+['sandal','Sandalwood','Warm Luxe · Namaspray. Check the species before reordering.','bay','sandalwood-essential-oil-india.html','oil'],
+['orange','Sweet orange','Soft, sweet citrus peel.','fresh','product/orange-sweet-essential-oil/','oil'],
+['vetiver','Vetiver','Warm Luxe · Namaspray. Earthy base, also called vetivert.','fresh','product/vetiver-essential-oil/','oil'],
+['citrate','Trisodium citrate','Binds calcium and magnesium. Compare Everyday on tap-water marks and check the dry finish for residue.','lab','up-to-30-off-sale/tri-sodium-citrate-100g.html','future'],
+['ccg','Caprylyl/capryl glucoside','Cleans and helps disperse fragrance. Compare grease removal and streaks with coco glucoside in Everyday.','nat','caprylyl-capryl-glucoside','future'],
+['glda','GLDA · 47% solution','Binds metal ions. Compare with citrate for hard-water cleaning before choosing one.','mis','collections/powders/products/dissolvine-gl-47-s-glda-47-solution','future'],
+['clear','Solubiliser Clear+','Helps disperse essential oils in water. Compare Warm Luxe clarity and residue with Durosoft.','bay','solubiliser-clear-natural-solubiliser.html','future'],
+['microsol','Microsol Natural','Disperses fragrance at room temperature. Try a small sample to see how much the blend needs to stay mixed.','bay','microsol-natural-cosmos-approved-natural-solubiliser.html','future'],
+['citric','Citric acid','Dissolves mineral scale. Explore a separate bathroom cleaner for acid-safe surfaces. Keep away from bleach and natural stone.','bay','citric-acid-fine-powder.html','future'],
+['gum','Xanthan gum','Thickens water for a rinse-off cleaner that clings to tiles. Check trigger flow and rinsing.','bay','xanthan-gum-powder.html','future'],
+['glycol','Pentylene glycol','A solvent to explore for fragrance mists. Compare drying time and residue. It cannot establish shelf life on its own.','bay','pentylene-glycol-natural-palm-free.html','future'],
+['clay','Fuller’s earth','Absorbs oils. Try a separate stain paste on a washable test swatch. Keep clay out of spray nozzles.','bay','fullers-earth-clay-powder.html','future']
+].map(([id,name,note,shop,path,group='base'])=>({id,name,note,shop,url:shops[shop][1]+path,kind:group==='oil'?'oil':'base',future:group==='future'}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const host=url=>{try{const u=new URL(url);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.hostname.replace(/^www\./,''):''}catch{return ''}};
+const key='veya.stock.v1';
+const views={base:['Ingredients','#ffb59d'],oil:['Essential oils','#bbd4bd'],future:['To explore','#f6cd65'],shops:['Link finder','#d4c6e9'],restock:['Restock','#ffc6ad']};
+let view=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'base';
+let changes={},editing,undo,blocked=false;
+function warn(){ $('storage').textContent='Storage unavailable. Changes will only last while this page stays open.';blocked=true }
+function read(){try{changes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{warn()}}
+read();
+function items(){
+ const data=new Map(seed.map(x=>[x.id,x]));
+ for(const [id,x] of Object.entries(changes)){
+  if(x===null)data.delete(id);
+  else data.set(id,{...data.get(id),...x,id});
+ }
+ return [...data.values()].sort((a,b)=>a.name.localeCompare(b.name,'en'));
+}
+function shopOf(x){
+ const h=host(x.url);
+ return Object.keys(shops).find(k=>host(shops[k][1])===h)||h;
+}
+const shopName=k=>Object.hasOwn(shops,k)?shops[k][0]:k;
+function link(url,name,label=name){
+ return host(url)?'<a class="product" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label)+'">'+esc(name)+' ↗</a>':'';
+}
+function card(x){
+ const supplier=shopName(shopOf(x));
+ const what=x.future?'Got it':'Restock';
+ return '<div class="row '+(x.low?'low':'')+'"><div class="info"><h3>'+esc(x.name)+'</h3><p>'+esc(x.note)+'</p></div><div class="actions">'+
+ link(x.url,supplier,x.name+' at '+supplier)+
+ '<label class="check"><input type="checkbox" data-check="'+esc(x.id)+'" aria-label="'+what+' '+esc(x.name)+'" '+(x.low?'checked':'')+'>'+what+'</label>'+
+ '<button class="edit linebtn" data-edit="'+esc(x.id)+'" aria-label="Edit '+esc(x.name)+'">Edit</button></div></div>';
+}
+function directory(all,match){
+ const keys=new Set([...Object.keys(shops),...all.map(shopOf).filter(Boolean)]);
+ return [...keys].map(k=>{
+  const [title,url,desc,shortcuts=[]]=Object.hasOwn(shops,k)?shops[k]:[k,'https://'+k+'/','Saved supplier'];
+  const list=all.filter(x=>shopOf(x)===k),low=list.filter(x=>x.low);
+  const broad=match(title,desc,...shortcuts.map(a=>a[0]));
+  const hits=list.filter(x=>broad||match(title,x.name,x.note,x.kind==='oil'?'essential oils':'ingredients'));
+  if(!broad&&!hits.length)return '';
+  return '<div class="row shop"><div class="info"><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div><div class="inline">'+link(url,'Visit shop',title)+
+  shortcuts.map(([label,path])=>link(url+path,label)).join('')+'</div>'+
+  (low.length?'<div class="inline"><b>Restock</b>'+low.map(x=>link(x.url,x.name)).join('')+'</div>':'')+
+  (hits.length?'<details '+($('query').value.trim()?'open':'')+'><summary>Product links ('+hits.length+')</summary>'+hits.map(x=>link(x.url,x.name+(x.future?' · Explore':''))).join('')+'</details>':'')+'</div>';
+ }).filter(Boolean);
+}
+function render(){
+ const all=items(),low=all.filter(x=>x.low).length;
+ const q=$('query').value.toLowerCase().trim();
+ const match=(...a)=>q.split(/\s+/).every(word=>a.join(' ').toLowerCase().includes(word));
+ $('total').textContent=all.filter(x=>!x.future).length+' owned · '+low+' to restock';
+ for(const b of document.querySelectorAll('[data-view]')){
+  b.setAttribute('aria-pressed',String(view===b.dataset.view));
+  if(b.dataset.view==='restock')b.textContent='Restock ('+low+')';
+ }
+ $('heading').textContent=views[view][0];
+ $('bar').style.setProperty('--tone',views[view][1]);
+ const cards=view==='shops'?directory(all,match):all.filter(x=>
+ (view==='future'?x.future:view==='restock'?x.low:!x.future&&x.kind===view)
+ &&match(x.name,x.note,shopName(shopOf(x)),host(x.url))).map(card);
+ $('amount').textContent=String(cards.length).padStart(2,'0');
+ const empty=q?'No matches in this section. Try another name or shop.':view==='restock'?'Nothing to restock. Tick Restock beside any ingredient or oil to add it here.':view==='future'?'All caught up. Add a new idea with + Add item.':'No items here yet.';
+ $('results').innerHTML=cards.join('')||'<p class="empty">'+empty+'</p>';
+}
+function save(){
+ if(!blocked)try{localStorage.setItem(key,JSON.stringify(changes))}catch{warn()}
+ render();
+}
+function commit(id,value,message){
+ undo={id,previous:changes[id]};
+ changes[id]=value;
+ save();
+ $('status').innerHTML=esc(message)+' <button class="undo linebtn" id="undo">Undo</button>';
+ $('undo').onclick=()=>{
+  if(!undo)return;
+  if(undo.previous===undefined)delete changes[undo.id];else changes[undo.id]=undo.previous;
+  undo=null;$('status').textContent='Change undone.';save();
+ };
+}
+function go(v){
+ view=v;$('query').value='';
+ $('query').placeholder=v==='shops'?'Search shops or products':'Search items or shops';
+ try{history.replaceState(null,'','#'+v)}catch{}
+ $('status').textContent='';
+ render();
+}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>go(b.dataset.view);
+$('query').oninput=render;
+$('results').onchange=e=>{
+ const id=e.target.dataset.check,x=items().find(a=>a.id===id);
+ if(!x)return;
+ if(x.future)commit(id,{...x,future:false,low:false},x.name+' moved to '+views[x.kind][0]+'.');
+ else {
+  const low=e.target.checked;
+  commit(id,{...x,low},x.name+(low?' added to Restock.':' removed from Restock.'));
+  document.querySelector('[data-check="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});
+ }
+};
+function openEdit(x){
+ editing=x;
+ $('editTitle').textContent=x?'Edit item':'Add item';
+ $('itemName').value=x?.name||'';
+ $('kind').value=x?.kind||(view==='oil'?'oil':'base');
+ $('place').value=(x?x.future:view==='future')?'future':'owned';
+ $('note').value=x?.note||'';
+ $('productUrl').value=x?.url||'';
+ $('productUrl').setCustomValidity('');
+ $('remove').hidden=!x;
+ $('editor').showModal();
+}
+$('add').onclick=()=>openEdit(null);
+$('results').onclick=e=>{
+ const id=e.target.dataset.edit;
+ if(id)openEdit(items().find(x=>x.id===id));
+};
+$('cancel').onclick=()=>$('editor').close();
+$('remove').onclick=()=>{
+ if(!editing)return;
+ $('editor').close();
+ commit(editing.id,null,editing.name+' removed.');
+};
+$('productUrl').oninput=()=>$('productUrl').setCustomValidity('');
+$('entry').onsubmit=e=>{
+ e.preventDefault();
+ const url=$('productUrl').value.trim(),name=$('itemName').value.trim();
+ if(url&&!host(url)){$('productUrl').setCustomValidity('Enter a valid shop URL.');$('productUrl').reportValidity();return}
+ const future=$('place').value==='future',kind=$('kind').value;
+ const id=editing?.id||'item-'+Date.now();
+ const entry={id,name,note:$('note').value.trim(),url,kind,future,low:!future&&!!editing?.low};
+ $('editor').close();
+ if(!editing||editing.future!==future||editing.kind!==kind)go(future?'future':kind);
+ commit(id,entry,name+(blocked?' updated for this visit.':' updated.'));
+};
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null){read();undo=null;$('status').textContent='Inventory updated in another tab.';render()}});
+go(view);
+})();
+</script>
+</body>
+</html>
