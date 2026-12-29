@@ -3,7 +3,8 @@ const products=[
 {id:'everyday',kind:'product',name:'Everyday Hygiene Cleaner',type:'Surface cleaning',batch:'500 ml',fragrance:'Warm Luxe',initial:'E',description:'The everyday VEYA surface-cleaning spray; a versatile base with a softly woody, citrus-led signature scent.',ingredients:[['Coco glucoside','3 tsp (15 ml)'],['Durosoft PG10CY-M','Just over ½ tsp (just over 2.5 ml)'],['70% rubbing alcohol','15–20 tsp (75–100 ml)'],['Distilled water','Top up to 500 ml (100 tsp) total']],method:['Combine the essential oils with Durosoft in a clean mixing vessel.','Stir in the rubbing alcohol, then gently incorporate coco glucoside.','Add distilled water to reach 500 ml total volume, stirring slowly to minimise foaming.','Transfer to a labelled spray bottle, note the batch date and shake gently before use.'],notes:'The original 125 ml alcohol batch smelled overly strong; the preferred version uses 75–100 ml. No baking soda or washing soda.',caution:'Routine cleaning only; not a validated disinfectant. Patch-test surfaces. Keep away from children and pets; especially avoid exposing cats to essential-oil sprays or wet treated surfaces. Never mix with bleach.'},
 {id:'yogamat',kind:'product',name:'Yoga Mat Cleaner',type:'Yoga & wellness cleaning',batch:'500 ml',fragrance:'Namaspray',initial:'Y',description:'A lighter mat-wiping formulation, recorded separately from the everyday cleaner.',ingredients:[['Coco glucoside','½ tsp (2.5 ml)'],['Durosoft PG10CY-M','¼ tsp (1.25 ml)'],['70% rubbing alcohol','10 tsp (50 ml)'],['Distilled water','Top up to 500 ml (100 tsp) total']],method:['Combine the fragrance oils with Durosoft in a clean mixing vessel.','Stir in 10 tsp (50 ml) rubbing alcohol, then add coco glucoside gently.','Top up with distilled water to 500 ml total and mix slowly.','Transfer to a labelled spray bottle. Check mat manufacturer guidance, patch-test and wipe dry before using.'],notes:'A lighter formula than the everyday cleaner; distinct product base, not merely a different scent.',caution:'Alcohol and essential oils can damage some mat materials. Check manufacturer instructions, avoid inhaling spray and allow full drying. Not a disinfectant. Keep away from pets and children.'}
 ,
-{"id":"reed-diffuser","kind":"product","name":"Reed Diffuser","type":"Home fragrance","batch":"180 ml · two 90 ml bottles","fragrance":"ZEST","initial":"R","description":"A light, citrus-forward home fragrance trial for small rooms, using Augeo Clean Multi and a 10% fragrance load by volume.","ingredients":[["Augeo Clean Multi (Candle Shack)","32.4 tsp (162 ml)"],["Essential oil blend","3.6 tsp (18 ml) · 10% v/v"],["Fibre reeds","3 per bottle initially"],["Glass diffuser bottles","2 × 90 ml (18 tsp each), with headspace"]],"method":["Wear gloves and work in a ventilated area. Use clean, dry equipment.","Measure the selected essential oils in ml and mix gently.","Add 32.4 tsp (162 ml) Augeo Clean Multi and stir until uniform; no water, alcohol or surfactant is needed.","Decant 18 tsp (90 ml) into each bottle, leaving headspace. Seal the second bottle and store upright, cool and dark.","After safety review, start with three reeds in a ventilated, pet-free room; assess after 24–48 hours."],"notes":"Development batch 001, 13 December 2026. 90:10 base-to-fragrance ratio by volume. ZEST is the only recorded diffuser pairing; other blends require separate formulation and safety review. Drop counts are estimates (20 drops/ml); use ml for accuracy.","caution":"Preliminary individual-oil safety screening only; exact batches, bergamot FCF status, current IFRA Category 10A and combined constituent limits not verified. Not safety-validated; confirm before use or gifting. Avoid skin/eye contact, ingestion, flames and spills. Keep away from children and pets; do not use in rooms accessible to cats."}
+{"id":"reed-diffuser","kind":"product","name":"Reed Diffuser","type":"Home fragrance","batch":"180 ml · two 90 ml bottles","fragrance":"ZEST","initial":"R","description":"A light, citrus-forward home fragrance trial for small rooms, using Augeo Clean Multi and a 10% fragrance load by volume.","ingredients":[["Augeo Clean Multi (Candle Shack)","32.4 tsp (162 ml)"],["Essential oil blend","3.6 tsp (18 ml) · 10% v/v"],["Fibre reeds","3 per bottle initially"],["Glass diffuser bottles","2 × 90 ml (18 tsp each), with headspace"]],"method":["Wear gloves and work in a ventilated area. Use clean, dry equipment.","Measure the selected essential oils in ml and mix gently.","Add 32.4 tsp (162 ml) Augeo Clean Multi and stir until uniform; no water, alcohol or surfactant is needed.","Decant 18 tsp (90 ml) into each bottle, leaving headspace. Seal the second bottle and store upright, cool and dark.","After safety review, start with three reeds in a ventilated, pet-free room; assess after 24–48 hours."],"notes":"Development batch 001, 13 December 2026. 90:10 base-to-fragrance ratio by volume. ZEST is the only recorded diffuser pairing; other blends require separate formulation and safety review. Drop counts are estimates (20 drops/ml); use ml for accuracy.","caution":"Preliminary individual-oil safety screening only; exact batches, bergamot FCF status, current IFRA Category 10A and combined constituent limits not verified. Not safety-validated; confirm before use or gifting. Avoid skin/eye contact, ingestion, flames and spills. Keep away from children and pets; do not use in rooms accessible to cats."},
+{"id":"pure","kind":"product","name":"PURE Kitchen Cleaner","type":"Kitchen cleaning · In progress","batch":"500 g","fragrance":"Warm Luxe","initial":"P","status":"In progress","description":"An acidic kitchen cleaner in development, with caprylyl/capryl glucoside, lactic acid and your choice of fragrance.","ingredients":[["Distilled or deionised water","380 g"],["70% rubbing alcohol","100 g"],["Caprylyl/Capryl Glucoside","5 g"],["Durosoft PG10CY-MB","2.5 g"],["80% lactic acid","≈10 g"]],"method":["Stir essential oils, Durosoft, and caprylyl/capryl glucoside together in a beaker or jug until completely clear.","Slowly pour in the distilled water while stirring gently (to avoid excessive foam), then add the 70% rubbing alcohol.","Add 80% lactic acid a few grams at a time, testing with a pH meter until it hits 3.2–3.5, then re-check the next day."],"notes":"Original water amount is the starting quantity. With the reduced fragrance, top up with distilled water by weight if you want exactly the selected final batch mass. The lactic acid figure is the original estimate. Optional surfactant split: replace half of the caprylyl/capryl glucoside with coco glucoside, keeping total surfactant unchanged."}
 ];
 const fragrances=[
 {id:'warm-luxe',kind:'fragrance',name:'Warm Luxe',family:'Soft citrus · warm woods',forProduct:'Everyday Hygiene Cleaner',description:'A soft bergamot opening on a warm, woody, quietly luxurious base.',ingredients:[['Bergamot','5 drops (≈0.25 ml)'],['Sandalwood','4 drops (≈0.2 ml)'],['Cedarwood','3 drops (≈0.15 ml)'],['Ho wood','2 drops (≈0.1 ml)'],['Vetiver','1 drop (≈0.05 ml)']],notes:'15 drops total. The established VEYA signature scent for the Everyday Hygiene Cleaner.'},
@@ -43,6 +44,13 @@ function measures(arr,oil,id,k=1){
    oilMl+=ml;
    parts.push(name+' '+(count*Math.ceil(k)));
    data.push([name+(percent?' · '+percent[0]:''),(drops[1].startsWith('≈')?'≈':'')+scale(count),(volume[1].startsWith('≈')?'≈':'')+fmt(ml),'≈'+grams(ml*density[name])]);
+  }else if(!oil&&id==='pure'){
+   const mass=Number(String(amount).replace('≈','').split(' ')[0])*k;
+   const approx=String(amount).startsWith('≈');
+   const rho={'Distilled or deionised water':1,'70% rubbing alcohol':0.88,'Caprylyl/Capryl Glucoside':1.13,'80% lactic acid':1.20}[name];
+   const ml=rho?mass/rho:null;
+   data.push([name,ml===null?'—':'≈'+fmt(+(ml/5).toFixed(2)),ml===null?'—':'≈'+fmt(+ml.toFixed(2)),(approx?'≈':'')+fmt(mass)]);
+   if(name==='Durosoft PG10CY-MB')notes.push('Durosoft: weigh the stated grams. No verified density for ml or tsp conversion.');
   }else if(!oil&&['everyday','yogamat','reed-diffuser'].includes(id)){
    if(name==='Durosoft PG10CY-M'){
     const everyday=id==='everyday',ml=everyday?2.5:1.25,weight=savedWeight(id);
@@ -92,7 +100,8 @@ function showDetail(kind,id){
 const x=entries(kind).find(item=>item.id===id);if(!x)return;
 const original=products.includes(x)?parseFloat(x.batch):0;
 let k=1;
-const size=()=>fmt(original*k)+' ml';
+const unit=id==='pure'?'g':'ml';
+const size=()=>fmt(original*k)+' '+unit;
 function method(){
  const steps=[...(x.method||[])];
  if(k===1)return steps;
@@ -105,13 +114,13 @@ function method(){
 const notes=()=>id==='everyday'&&k!==1?'The alcohol range above is scaled to this batch. No baking soda or washing soda.':x.notes||'';
 const isProduct=kind==='product',section=isProduct?'BASE RECIPE':'FRAGRANCE / ESSENTIAL OILS';
 let html='<div class="micro">'+section+'</div><h2>'+safe(x.name)+'</h2><p class="sub" id="batch-label">'+safe(isProduct?(x.type||'Product')+' · '+(x.batch||'Batch to confirm'):(x.family||'Signature fragrance'))+'</p><p class="description">'+safe(x.description||'VEYA formulation.')+'</p>';
-if(original)html+='<div class="weigh batch-control"><label for="batch-size"><strong>Final batch size (ml)</strong></label> <input id="batch-size" type="number" style="width:110px" inputmode="decimal" min="1" step="any" required value="'+original+'"> <button type="button" id="batch-reset">Reset</button><div role="status" id="batch-message"></div></div>';
+if(original)html+='<div class="weigh batch-control"><label for="batch-size"><strong>Final batch size ('+unit+')</strong></label> <input id="batch-size" type="number" style="width:110px" inputmode="decimal" min="1" step="any" required value="'+original+'"> <button type="button" id="batch-reset">Reset</button><div role="status" id="batch-message"></div></div>';
 html+='<div class="detail-block"><h4>01 / '+(isProduct?'BASE INGREDIENTS':'ESSENTIAL OIL COMPOSITION')+'</h4>'+'<div id="quantities">'+rows(x.ingredients,!isProduct,id)+'</div>'+(['everyday','yogamat'].includes(id)?weighForm(id):'')+'</div>';
 if(isProduct){
 html+='<div class="detail-block"><h4>02 / CHOOSE A FRAGRANCE</h4><p class="description">'+(x.id==='reed-diffuser'?'Select the recorded diffuser blend for exact batch quantities. Other blends require separate testing.':'The base recipe above stays the same. Select a blend below to view the oil composition for this batch.')+'</p><div class="recipe-select"><label for="blend-choice">FRAGRANCE BLEND</label><select id="blend-choice"><option value="">Select your fragrance…</option>'+(x.id==='reed-diffuser'?'':'<option value="none">No added fragrance</option>')+availableBlends(x).map(f=>'<option value="'+safe(f.id)+'">'+safe(f.name)+(f.name.toLowerCase()===(x.fragrance||'').toLowerCase()?' · ORIGINAL PAIRING':'')+'</option>').join('')+'</select><div id="blend-result" class="blend-result" aria-live="polite"><p class="blend-placeholder">Choose a fragrance above to reveal its oils and measurements.</p></div></div></div>';
 html+='<div class="detail-block"><h4>03 / THE METHOD</h4><ol class="steps" id="batch-steps">'+(Array.isArray(x.method)?x.method:[]).map(z=>'<li>'+safe(z)+'</li>').join('')+'</ol></div>';
 }else html+='<div class="detail-block"><h4>02 / ORIGINALLY PAIRED WITH</h4><p>'+safe(x.forProduct||'An independent fragrance blend')+'</p></div>';
-html+='<div class="detail-block"><h4>FORMULATION NOTES</h4><p class="description" id="batch-notes">'+safe(notes())+'</p><p class="description">'+measureNote+'</p></div><div class="caution"><b>CARE & SAFETY</b><p>'+safe(x.caution||'A personal blend record, not a tested or certified formulation. Check materials, skin sensitivity and pet safety before use; avoid exposing cats to essential oils.')+'</p></div>';
+html+='<div class="detail-block"><h4>FORMULATION NOTES</h4><p class="description" id="batch-notes">'+safe(notes())+'</p><p class="description">'+(id==='pure'?'Grams are the reference amounts from the 500 g draft. Tsp and ml are approximate using typical densities; use the grams column for mixing. Fragrance drop and volume estimates vary by oil and dropper.':measureNote)+'</p></div>'+(id==='pure'?'':'<div class="caution"><b>CARE & SAFETY</b><p>'+safe(x.caution||'A personal blend record, not a tested or certified formulation. Check materials, skin sensitivity and pet safety before use; avoid exposing cats to essential oils.')+'</p></div>');
 html+='<div class="dialog-actions"><button id="copy-recipe">COPY RECIPE ↗</button><button id="print-recipe">PRINT ↗</button></div>';
 $('#detail-body').innerHTML=html;
 const dialog=$('#detail');dialog.showModal();
@@ -138,12 +147,13 @@ const id=$('#blend-choice').value;selected=entries('fragrance').find(f=>f.id===i
 $('#blend-result').innerHTML=id==='none'?'<p class="blend-placeholder">Unscented batch — no essential-oil drops to add.</p>':selected?'<h3>'+safe(selected.name)+'</h3><p>'+safe(selected.description||selected.family||'')+'</p>'+rows(blendIngredients(x,selected),true,id,k)+'<p class="notice">Fragrance entries are stored independently in the <a href="./fragrances.html"><u>Fragrance Library</u></a>.</p>':'<p class="blend-placeholder">Choose a fragrance above to reveal its oils and measurements.</p>';
 }
 $('#blend-choice').addEventListener('change',renderBlend);
+if(id==='pure'){$('#blend-choice').value='warm-luxe';renderBlend();}
 if(original){
  const field=$('#batch-size');
  function resize(){
   const value=field.valueAsNumber;
   const valid=Number.isFinite(value)&&value>=1&&Number.isFinite(value*1000);
-  $('#batch-message').textContent=valid?'':'Enter at least 1 ml. Still showing '+size()+'.';
+  $('#batch-message').textContent=valid?'':'Enter at least 1 '+unit+'. Still showing '+size()+'.';
   $('#copy-recipe').disabled=$('#print-recipe').disabled=!valid;
   if(!valid)return;
   k=value/original;
@@ -160,13 +170,13 @@ if(original){
 $('#copy-recipe').onclick=()=>{
 const out=[x.name,isProduct?x.type+(original?' · '+size():''):x.family,x.description,'BASE / INGREDIENTS',...copyRows(x.ingredients,!isProduct,id,k)];
 if(isProduct)out.push('SELECTED FRAGRANCE',selected?selected.name:$('#blend-choice').value==='none'?'None':'Not selected',...(selected?copyRows(blendIngredients(x,selected),true,id,k):[]),'METHOD',...method());
-out.push('NOTES',notes(),measureNote,'SAFETY',x.caution||'Personal formulation; safety not certified.');
+out.push('NOTES',notes(),id==='pure'?'Grams are the reference amounts. Tsp and ml are approximate.':measureNote);if(id!=='pure')out.push('SAFETY',x.caution||'Personal formulation; safety not certified.');
 navigator.clipboard.writeText(out.join('\n')).then(()=>toast('Recipe copied')).catch(()=>toast('Unable to access clipboard'));
 };$('#print-recipe').onclick=()=>window.print();
 }
 function renderProducts(){
 const items=entries('product');$('#product-count').textContent=String(items.length).padStart(2,'0')+' BASE RECIPES';
-$('#product-cards').innerHTML=items.map((x,i)=>'<article class="product-card" role="button" tabindex="0" data-kind="product" data-id="'+safe(x.id)+'"><div class="topline"><span>'+safe(x.type||'FORMULATION')+'</span><span>NO. '+String(i+1).padStart(3,'0')+'</span></div><img class="drawing" alt="" src="./'+encodeURIComponent(x.id)+'.svg"><div class="card-foot"><h3>'+safe(x.name)+'</h3><p>'+safe(x.description||'An original VEYA formulation.')+'</p><div class="card-base"><span>'+safe(x.batch||'BATCH TBC')+'</span><span>VIEW RECIPE ↗</span></div></div></article>').join('');
+$('#product-cards').innerHTML=items.map((x,i)=>'<article class="product-card" role="button" tabindex="0" data-kind="product" data-id="'+safe(x.id)+'"><div class="topline"><span>'+safe(x.id==='pure'?'KITCHEN CLEANING':x.type||'FORMULATION')+'</span><span>'+ (x.status?safe(x.status):'NO. '+String(i+1).padStart(3,'0'))+'</span></div><img class="drawing" alt="" src="./'+encodeURIComponent(x.id)+'.svg"><div class="card-foot"><h3>'+safe(x.name)+'</h3><p>'+safe(x.description||'An original VEYA formulation.')+'</p><div class="card-base"><span>'+safe(x.batch||'BATCH TBC')+'</span><span>VIEW RECIPE ↗</span></div></div></article>').join('');
 }
 function renderFragrances(){
 const items=entries('fragrance');$('#fragrance-count').textContent=String(items.length).padStart(2,'0')+' FRAGRANCE BLENDS';
@@ -175,6 +185,10 @@ $('#fragrance-cards').innerHTML=items.map((x,i)=>'<article class="fragrance-card
 const page=document.body.dataset.page;
 if(page==='products')renderProducts();if(page==='fragrances')renderFragrances();
 document.querySelectorAll('[data-id][data-kind]').forEach(el=>{const open=()=>showDetail(el.dataset.kind,el.dataset.id);el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+if(page==='products'){
+ const openLink=()=>{if(['#pure','#prep'].includes(location.hash)&&!$('#detail').open)showDetail('product','pure')};
+ window.addEventListener('hashchange',openLink);openLink();
+}
 document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
