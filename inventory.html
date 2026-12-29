@@ -140,7 +140,9 @@ const shops={
  nat:['Naturallythinking','https://naturallythinking.com/','Glucosides and formulation ingredients'],
  mis:['Mistral','https://mistralni.co.uk/','Specialist cleaning ingredients and chelating agents'],
  aqua:['A-Part Group','https://www.a-partgroup.co.uk/','Distilled water'],
- ways:['Ways Pharmacy','https://wayspharmacy.co.uk/','Rubbing alcohol']
+ ways:['Ways Pharmacy','https://wayspharmacy.co.uk/','Rubbing alcohol'],
+ mystic:['Mystic Moments','https://www.mysticmomentsuk.com/','Acids and formulation raw materials'],
+ soapery:['TheSoapery','https://www.thesoapery.co.uk/','Soap making and formulation ingredients']
 };
 const seed=[
 ['augeo','Augeo Clean Multi',"ZEST · Reed diffuser\nThis is the liquid that carries the fragrance up the reeds. As the liquid evaporates from the exposed reeds, the scent spreads through the room.\nIt has very little smell of its own, so you get the grapefruit and bergamot. In your 180 ml batch, Augeo makes up 162 ml and the oil blend makes up the other 18 ml.",'candle','products/augeo'],
@@ -162,6 +164,7 @@ const seed=[
 ['grapefruit','Grapefruit','ZEST · Your oil came from Cuba. Check the current origin.','bay','grapefruit-essential-oil-expressed.html','oil'],
 ['mandarin','Green mandarin','Bright, tart citrus peel.','bay','mandarin-green-essential-oil.html','oil'],
 ['ho','Ho wood','Warm Luxe · Namaspray · ZEST. Your oil came from Taiwan.','bay','ho-wood-essential-oil.html','oil'],
+['juniper','Juniper berry','Bought 1 Dec 2026. Fresh, pine-like woody note; AURA and MIST trials. Supplier link is a suggested match.','fresh','product/juniper-berry-essential-oil/','oil'],
 ['lavender','Lavender','Namaspray · Soft herbal floral.','bay','lavender-essential-oil-bulgaria.html','oil'],
 ['lemon','Lemon','ZEST · Bright citrus top note.','fresh','product/lemon-essential-oil/','oil'],
 ['palm','Palmarosa','Rosy, grassy floral.','fresh','product/palmarosa-essential-oil/','oil'],
@@ -171,15 +174,17 @@ const seed=[
 ['orange','Sweet orange','Soft, sweet citrus peel.','fresh','product/orange-sweet-essential-oil/','oil'],
 ['vetiver','Vetiver','Warm Luxe · Namaspray. Earthy base, also called vetivert.','fresh','product/vetiver-essential-oil/','oil'],
 ['citrate','Trisodium citrate',"Everyday · Around the kitchen sink\nIt helps keep the minerals in hard water dissolved, so they’re less likely to dry into white spots after you wipe.\nYour spray already uses distilled water. Look for a difference where tap water splashes onto the worktop. For thick, crusty limescale, see citric acid.",'lab','up-to-30-off-sale/tri-sodium-citrate-100g.html','future'],
-['ccg','Caprylyl/capryl glucoside',"Everyday · Greasy kitchen surfaces\nIt helps water lift oily fingerprints and cooking splashes so your cloth can pick them up. It can also help fragrance oils mix into the spray.\nCompare it with coco glucoside on two equally greasy tiles. Which needs fewer wipes and leaves fewer smears once dry?",'nat','caprylyl-capryl-glucoside','future'],
-['glda','GLDA · 47% solution',"Everyday · Kitchen worktops and splashbacks\nWhen tap water dries, it can leave a chalky ring. GLDA grabs hold of the minerals that cause those marks, so more of them can come away on your cloth.\nCompare it with trisodium citrate in two separate batches. If both leave the same clean finish after one wipe, there’s little reason to buy both.",'mis','collections/powders/products/dissolvine-gl-47-s-glda-47-solution','future'],
+['ccg','Caprylyl/capryl glucoside',"RENEW · Kitchen spray\nNon-ionic cleanser for grease and an aid to fragrance dispersion.\nOwned; 7.5 g per 500 g RENEW reference batch.",'nat','caprylyl-capryl-glucoside'],
+['lactic-acid','Lactic acid · 80%',"RENEW · Kitchen spray\nIntended antibacterial active; also provides acidity.\nOwned; 12.5 g per 500 g reference batch (2% nominal active lactic acid). Efficacy not validated.",'mystic','products/lactic-acid-liquid'],
+['sodium-lactate','Sodium lactate · 60% solution',"RENEW · Kitchen spray\nBuffer for pH 3.3–3.5 while retaining the nominal lactic acid dose.\nTo order; approximately 9 g per 500 g reference batch, titrate to the measured pH.",'soapery','products/sodium-lactate'],
+['glda','GLDA · 47% solution',"RENEW · Optional ingredient\nChelating agent for controlling trace metals and minerals.\nOptional 2 g per 500 g RENEW reference batch. Still to explore; compare with and without it.",'mis','collections/powders/products/dissolvine-gl-47-s-glda-47-solution','future'],
 ['clear','Solubiliser Clear+',"Everyday · Warm Luxe\nOil and water usually separate. Clear+ helps spread tiny droplets of your scent through the water so the fragrance is more evenly mixed.\nTry it as an alternative to Durosoft. Look for an oily ring in the bottle after it sits, then check whether the spray leaves streaks on a glossy tile.",'bay','solubiliser-clear-natural-solubiliser.html','future'],
 ['microsol','Microsol Natural',"Future room spray · Water-based fragrance mist\nIt helps fragrance oils mix into water without heating. That could make it easier to get a consistent scent from the first spray to the last.\nTry one scent at a time. A blend that looks clear at first can separate later, so check for oil floating on top after it stands.",'bay','microsol-natural-cosmos-approved-natural-solubiliser.html','future'],
 ['citric','Citric acid',"Future bathroom cleaner · Limescale remover\nIt helps dissolve the crusty white deposits that build up where water dries. Think of the cloudy patches on a shower screen.\nUse it for a separate rinse-off cleaner on acid-safe surfaces. Keep it off marble and other natural stone. Never mix it with bleach.",'bay','citric-acid-fine-powder.html','future'],
 ['gum','Xanthan gum',"Future shower cleaner · Clinging spray\nIt thickens the liquid so it stays on a vertical tile for longer instead of running straight into the shower tray.\nThe cleaner gets more time to work. The sweet spot is a spray that holds on the tile, comes through the trigger easily and rinses away without a film.",'bay','xanthan-gum-powder.html','future'],
 ['glycol','Pentylene glycol',"Future room spray · Fragrance trials\nIt can help dissolve some scent ingredients. It also holds on to moisture, so droplets that land on a surface may take longer to dry.\nCompare two small samples of the same fragrance, one with it and one without. If it leaves a tacky patch without improving the blend, skip it.",'bay','pentylene-glycol-natural-palm-free.html','future'],
 ['clay','Fuller’s earth',"Future laundry treatment · Grease spot paste\nThis fine clay soaks up oil. It could draw some of a greasy splash out of fabric before the item goes in the wash.\nTest on a spare piece of washable fabric first. Check whether the oily mark fades and the clay washes out cleanly. Keep it out of spray bottles because it can clog the nozzle.",'bay','fullers-earth-clay-powder.html','future']
-].map(([id,name,note,shop,path,group='base'])=>({id,name,note,shop,url:shops[shop][1]+path,kind:group==='oil'?'oil':'base',future:group==='future'}));
+].map(([id,name,note,shop,path,group='base'])=>({id,name,note,shop,url:shops[shop][1]+path,kind:group==='oil'?'oil':'base',future:group==='future',...(id==='sodium-lactate'?{low:true}:{})}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const host=url=>{try{const u=new URL(url);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.hostname.replace(/^www\./,''):''}catch{return ''}};
@@ -190,7 +195,17 @@ let changes={},editing,undo,blocked=false;
 function warn(){ $('storage').textContent='Storage unavailable. Changes will only last while this page stays open.';blocked=true }
 function read(){try{changes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{warn()}}
 read();
-// Refresh only untouched catalogue notes when a saved row has an older description.
+// Move the now-owned ingredient once even if an older catalogue record was saved.
+try{
+ if(!localStorage.getItem('veya.renew-stock.v1')){
+  if(changes.ccg&&typeof changes.ccg==='object'){
+   changes.ccg={...changes.ccg,future:false};
+   localStorage.setItem(key,JSON.stringify(changes));
+  }
+  localStorage.setItem('veya.renew-stock.v1','1');
+ }
+}catch{}
+ // Refresh only untouched catalogue notes when a saved row has an older description.
 const baseNotes={
  "augeo": "Diffuser base for ZEST.",
  "bicarb": "Bicarbonate of soda for cleaning pastes.",
@@ -201,7 +216,10 @@ const baseNotes={
  "liquid": "Liquid soap base. Check the grade against your bottle.",
  "ipa": "Solvent in Everyday and STILL. Check the alcohol type and strength.",
  "washing": "Soda crystals for separate cleaning jobs.",
- "witch": "Botanical distillate. Check whether your version contains alcohol."
+ "witch": "Botanical distillate. Check whether your version contains alcohol.",
+ "ccg": "RENEW cleanser and fragrance dispersion.",
+ "lactic-acid": "RENEW antibacterial active.",
+ "sodium-lactate": "RENEW pH buffer."
 };
 const previousNotes={
  ...baseNotes,
@@ -221,7 +239,7 @@ function items(){
   if(x===null)data.delete(id);
   else {
    const item={...data.get(id),...x,id};
-   if(data.has(id)&&x.note===previousNotes[id])item.note=data.get(id).note;
+   if(data.has(id)&&(x.note===previousNotes[id]||(id==='ccg'&&x.note==="Everyday \u00b7 Greasy kitchen surfaces\nIt helps water lift oily fingerprints and cooking splashes so your cloth can pick them up. It can also help fragrance oils mix into the spray.\nCompare it with coco glucoside on two equally greasy tiles. Which needs fewer wipes and leaves fewer smears once dry?")||(id==='glda'&&x.note==="Everyday \u00b7 Kitchen worktops and splashbacks\nWhen tap water dries, it can leave a chalky ring. GLDA grabs hold of the minerals that cause those marks, so more of them can come away on your cloth.\nCompare it with trisodium citrate in two separate batches. If both leave the same clean finish after one wipe, there\u2019s little reason to buy both.")))item.note=data.get(id).note;
    data.set(id,item);
   }
  }
@@ -356,3 +374,4 @@ go(view);
 </script>
 </body>
 </html>
+
