@@ -10,6 +10,31 @@
 <link rel="icon" href="./icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@72,500;72,600&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="./styles.css?v=7">
+<style>
+#prep{margin:0 auto 32px;border:1px solid var(--wine);border-radius:18px;overflow:hidden;scroll-margin-top:16px}
+#prep summary{display:flex;align-items:center;gap:clamp(10px,2vw,26px);cursor:pointer;padding:20px 3%;background:#f8cb66;list-style:none}
+#prep summary::-webkit-details-marker{display:none}
+#prep summary:focus-visible{outline:3px solid var(--tomato);outline-offset:-5px}
+#prep summary:after{content:'+';margin-left:auto;font-size:30px}
+#prep[open]>summary:after,#prep details[open]>summary:after{content:'−'}
+#prep .prep-title{font:500 clamp(30px,4vw,54px)/1 var(--display);letter-spacing:-.05em}
+#prep .status{padding:6px 10px;border-radius:30px;background:var(--wine);color:var(--cream);white-space:nowrap}
+#prep .prep-body{padding:clamp(16px,3vw,36px);background:#fffaf1}
+#prep .prep-grid{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+#prep h2{font-size:29px;margin:18px 0}
+#prep a{text-decoration:underline;text-underline-offset:3px}
+#prep ul,#prep ol{padding-left:22px}
+#prep li{margin-bottom:14px;padding-left:5px}
+#prep .hold{border-left:4px solid var(--tomato);padding:10px 14px;background:#ffead7}
+
+@media(max-width:760px){
+#prep .prep-grid{display:block}
+#prep summary{flex-wrap:wrap;padding:16px}
+#prep .prep-desc{order:4;width:100%;font-size:14px}
+
+#prep .micro{font-size:10px}
+}
+</style>
 </head>
 <body id="top" data-page="products">
 <header>
@@ -32,6 +57,48 @@
 <div class="count" id="product-count">BASE RECIPES</div>
 </section>
 <section class="wrap page-section">
+<details id="prep">
+<summary><span class="prep-title">PREP</span><span class="status micro">In progress</span><span class="prep-desc">Kitchen cleaner · 500 g draft</span></summary>
+<div class="prep-body">
+<div class="micro">VEYA / Kitchen · Antibacterial development</div>
+<aside class="hold"><strong>In progress · Original notes below.</strong> The <a href="https://soapmakers-store.com/media/mrlgeb25/alkyl-polyglucoside.pdf#page=5">supplier safety sheet</a> says to avoid acids. Confirm compatibility before mixing. Disinfection and shelf life are unverified. For raw poultry spills, clean first and use a separate kitchen disinfectant as labelled.</aside>
+<div class="prep-grid">
+<div>
+<h2>Sample 500 g All-Purpose Disinfecting Spray</h2>
+<p>Using weights in grams makes pH adjustment accurate and repeatable.</p>
+<ul>
+<li><strong>Distilled or deionized water: 380 g (76.0%)</strong> — <em>prevents mineral buffering and pH drift</em></li>
+<li><strong>70% Rubbing alcohol (IPA): 100 g (20.0%)</strong> — <em>gives ~14% pure alcohol in the final bottle, speeds up drying and boosts germ-killing</em></li>
+<li><strong>Caprylyl/Capryl Glucoside: 5 g (1.0%)</strong> — <em>cuts grease and helps solubilize oils without streaking</em></li>
+<li><strong>Durosoft (e.g., PG10CY-MB): 2.5 g (0.5%)</strong> — <em>natural solubilizer to keep essential oils clear in water</em></li>
+<li><strong>Essential oils: 2.5 g (0.5%)</strong> — <em>around 50 drops, keeps scent pleasant without leaving an oily film</em></li>
+<li><strong>80% Lactic acid: ~10 g (2.0%)</strong> — <em>starting estimate, add gradually until pH reads <strong>3.2–3.5</strong></em></li>
+</ul>
+<p><em>(If you still prefer using your coco glucoside, swap 0.5% of the caprylyl/capryl glucoside for 0.5% coco glucoside — just keep total surfactant at 1% so the spray doesn’t foam excessively or leave streaks.)</em></p>
+</div>
+<div>
+<h2>Quick Mixing Order</h2>
+<ol>
+<li>Stir <strong>essential oils, Durosoft, and caprylyl/capryl glucoside</strong> together in a beaker or jug until completely clear.</li>
+<li>Slowly pour in the <strong>distilled water</strong> while stirring gently (to avoid excessive foam), then add the <strong>70% rubbing alcohol</strong>.</li>
+<li>Add <strong>80% lactic acid</strong> a few grams at a time, testing with a pH meter until it hits <strong>3.2–3.5</strong>, then re-check the next day.</li>
+</ol>
+<p><strong>Option B:</strong> Keep the current amounts and add <strong>0.5% (2.5 g) sodium benzoate</strong> (available at UK soap-making suppliers like Naturallythinking or Mystic Moments), which works especially well at pH 3.0–3.8.</p>
+</div>
+</div>
+</div>
+</details>
+<script>
+function openPrepDraft(){
+  if(location.hash==='#prep'){
+    const draft=document.getElementById('prep');
+    draft.open=true;
+    draft.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange',openPrepDraft);
+openPrepDraft();
+</script>
 <div id="product-cards" class="cards">
 </div>
 </section>
