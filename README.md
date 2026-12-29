@@ -20,7 +20,9 @@ An elegant, installable personal archive for homemade product formulations and e
 
 **RENEW**, nominal 500 g, in progress: distilled or deionised water 383.3 g; 70% rubbing alcohol 85 g; caprylyl/capryl glucoside 7.5 g; 80% lactic acid 12.5 g (2% nominal active lactic acid); sodium lactate 60% solution approximately 9 g (titrate to pH 3.3–3.5); optional GLDA 47% solution 2 g; Warm Luxe 15 drops (approximately 0.7 g). No Durosoft. Water is the reference with GLDA and Warm Luxe: reserve some and top up to 500 g by weight after actual fragrance/lactate quantities are known; re-check pH. If GLDA is omitted, allow an extra 2 g of water. See the recipe card for the full mixing method and care notes. Development goal: antibacterial kitchen spray, especially after raw-chicken preparation; efficacy and shelf life not validated.
 
-There are four formulations. Product bases and essential-oil recipes are separate. The Everyday, Yoga Mat and RENEW dropdowns offer Warm Luxe, Namaspray and no added fragrance; RENEW preselects Warm Luxe, while the other two begin blank. The Reed Diffuser offers ZEST only and starts blank. Each selected blend scales to the entered final batch size, and Copy Recipe and Print include the current selection. RENEW uses grams as its reference; tsp/ml conversions are approximate. The existing internal ID `pure` and `#pure`/`#prep` deep links continue to work, and `#renew` is supported as an alias.
+**PAWS**, nominal 500 g, in progress: distilled or deionised water 377.8 g; 70% rubbing alcohol 85 g; caprylyl/capryl glucoside 10 g; 80% lactic acid 12.5 g; sodium lactate 60% solution approximately 9 g (titrate to pH 3.3–3.5); citric acid 5 g; Warm Luxe 15 drops (approximately 0.7 g). Same buffered lactic acid system as RENEW, re-tuned for litter trays and wee/poo accidents on vinyl/lino floors. Blot first, 5-minute wet dwell, damp-wipe then plain-water wipe, dry before cats walk on it. Efficacy and shelf life not validated.
+
+There are five formulations. Product bases and essential-oil recipes are separate. The Everyday, Yoga Mat, RENEW and PAWS dropdowns offer Warm Luxe, Namaspray and no added fragrance; RENEW and PAWS preselect Warm Luxe, while the other two begin blank. The Reed Diffuser offers ZEST only and starts blank. Each selected blend scales to the entered final batch size, and Copy Recipe and Print include the current selection. RENEW and PAWS use grams as their reference; tsp/ml conversions are approximate. The existing internal ID `pure` and `#pure`/`#prep` deep links continue to work, `#renew` is supported as an alias, and `#paws` opens PAWS.
 
 ## Current fragrance library
 
@@ -36,7 +38,7 @@ Previously saved entries from the original browser-only form are still read from
 
 ## Install / offline access
 
-This site includes a manifest, 192 px and 512 px application icons and a service worker. Install with supported browser's **Add to Home screen / Install app** option. The service worker caches the core pages and assets for offline access (current cache: **veya-studio-v9**).
+This site includes a manifest, 192 px and 512 px application icons and a service worker. Install with supported browser's **Add to Home screen / Install app** option. The service worker caches the core pages and assets for offline access (current cache: **veya-studio-v10**).
 
 ## Hosting
 
