@@ -48,6 +48,8 @@ article:nth-child(3){--tone:#f6cd65;color:#194632}
 [data-id=warm-luxe]{--tone:#f3ad73}
 [data-id=namaspray]{--tone:#bbd4bd;color:#194632}
 [data-id=zest]{--tone:#ffdf83;color:#842212}
+[data-id=pure]{--tone:#cde0bd;color:#204b39}
+[data-id=paws]{--tone:#d4c6e9;color:#492963}
 .drawing{width:100%;aspect-ratio:360/308;max-height:326px;object-fit:contain;background:var(--tone)}
 .topline,.bottom,.card-base{font-size:10px;letter-spacing:.09em}
 .topline{padding:18px var(--pad) 0;background:var(--tone)}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'veya-studio-v10';
+const CACHE_NAME = 'veya-studio-v11';
 const CORE = ['./','./index.html','./products.html','./fragrances.html','./inventory.html','./styles.css?v=7','./app.js?v=7','./manifest.webmanifest','./veya.png','./everyday.svg','./pure.svg','./paws.svg','./yogamat.svg','./reed-diffuser.svg','./warm-luxe.svg','./namaspray.svg','./zest.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate', event => {event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('veya-') && key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
